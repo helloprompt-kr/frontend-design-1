@@ -1,0 +1,85 @@
+/* ============================================
+   Layout — CSS Grid Dashboard
+   ============================================ */
+
+/* ---- KPI Grid ---- */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-lg);
+  margin-bottom: var(--space-lg);
+}
+
+/* ---- Charts Grid ---- */
+.charts-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: var(--space-lg);
+  margin-bottom: var(--space-lg);
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 1024px) {
+  .kpi-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .charts-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .app {
+    padding: var(--space-md);
+    padding-top: calc(80px + var(--space-md));
+  }
+
+  .header {
+    padding: var(--space-md);
+  }
+
+  .header__title {
+    font-size: 1.1rem;
+  }
+
+  .kpi-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .charts-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .chart-wrapper,
+  .chart-wrapper--pie {
+    height: 260px;
+  }
+
+  .kpi-card__value {
+    font-size: 1.4rem;
+  }
+
+  .card__header {
+    padding: var(--space-md) var(--space-md) var(--space-sm);
+  }
+
+  .card__body {
+    padding: 0 var(--space-md) var(--space-md);
+  }
+}
+
+@media (max-width: 480px) {
+  .header__date {
+    display: none;
+  }
+
+  .table {
+    font-size: 0.78rem;
+  }
+
+  .table thead th,
+  .table tbody td {
+    padding: var(--space-sm);
+  }
+}

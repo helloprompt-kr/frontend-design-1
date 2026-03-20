@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="실시간 매출 데이터 대시보드 - 월별 매출, 카테고리 분석, 거래 내역을 한눈에" />
+  <title>Sales Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📊</text></svg>" />
+</head>
+<body>
+  <div class="app">
+    <!-- Header -->
+    <header class="header" id="header">
+      <div class="header__left">
+        <h1 class="header__title">
+          <span class="header__icon">📊</span>
+          Sales Dashboard
+        </h1>
+        <p class="header__subtitle">매출 현황 요약</p>
+      </div>
+      <div class="header__right">
+        <span class="header__date" id="current-date"></span>
+        <button class="theme-toggle" id="theme-toggle" aria-label="테마 전환">
+          <span class="theme-toggle__icon" id="theme-icon">🌙</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- KPI Cards -->
+    <section class="kpi-grid" id="kpi-grid" aria-label="핵심 성과 지표">
+    </section>
+
+    <!-- Charts Row -->
+    <section class="charts-grid">
+      <div class="card chart-card" id="bar-chart-card">
+        <div class="card__header">
+          <h2 class="card__title">월별 매출 추이</h2>
+          <span class="card__badge">2025</span>
+        </div>
+        <div class="card__body chart-wrapper">
+          <canvas id="monthly-chart"></canvas>
+        </div>
+      </div>
+
+      <div class="card chart-card" id="pie-chart-card">
+        <div class="card__header">
+          <h2 class="card__title">카테고리별 매출 비율</h2>
+        </div>
+        <div class="card__body chart-wrapper chart-wrapper--pie">
+          <canvas id="category-chart"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- Transactions Table -->
+    <section class="card table-card" id="table-card">
+      <div class="card__header">
+        <h2 class="card__title">최근 거래 내역</h2>
+        <span class="card__badge" id="transaction-count"></span>
+      </div>
+      <div class="card__body table-wrapper">
+        <table class="table" id="transactions-table">
+          <thead>
+            <tr>
+              <th>날짜</th>
+              <th>고객명</th>
+              <th>상품</th>
+              <th>카테고리</th>
+              <th class="text-right">금액</th>
+              <th>상태</th>
+            </tr>
+          </thead>
+          <tbody id="transactions-body">
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
